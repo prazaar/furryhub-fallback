@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>503 // Offline</title>
+    <link rel="icon" type="image/svg+xml" href="https://<dein-user>.github.io/<dein-repo>/logo.svg">
+    <link rel="stylesheet" href="https://<dein-user>.github.io/<dein-repo>/assets/fonts/fonts.css">
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --surface: #0f0f11;
+            --surface-lift: #17171a;
+            --border: #222226;
+            --text-main: #f0f0f0;
+            --text-muted: #888890;
+            --core-orange: #ff5500;
+            --core-blue: #00e5ff;
+            --alert-red: #ff2a2a;
+            --glow-orange: 0 0 18px rgba(255, 85, 0, 0.45);
+            --glow-blue: 0 0 15px rgba(0, 229, 255, 0.4);
+            --glow-red: 0 0 15px rgba(255, 42, 42, 0.5);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'JetBrains Mono', monospace;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image:
+                radial-gradient(circle at 50% 45%, rgba(255, 85, 0, 0.08) 0%, transparent 55%),
+                linear-gradient(rgba(255, 85, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 85, 0, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 30px 30px, 30px 30px;
+        }
+        .cmd-bar {
+            background: var(--surface);
+            border-bottom: 2px solid var(--core-orange);
+            padding: 0 24px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--glow-orange);
+        }
+        .cmd-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            font-size: 1.35rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .cmd-brand img { width: 24px; height: 24px; object-fit: contain; }
+        .status-cyber {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 10px;
+            border: 1px solid var(--alert-red);
+            background: var(--bg-deep);
+            color: var(--alert-red);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--alert-red);
+            box-shadow: var(--glow-red);
+            animation: pulse 1.8s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+        .stage {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+        }
+        .hud-panel {
+            background: linear-gradient(180deg, var(--surface-lift) 0%, var(--surface) 100%);
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 580px;
+            padding: 34px 28px;
+            position: relative;
+        }
+        .hud-panel::before, .hud-panel::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border: 2px solid transparent;
+        }
+        .hud-panel::before { top: -1px; left: -1px; border-top-color: var(--core-orange); border-left-color: var(--core-orange); }
+        .hud-panel::after { bottom: -1px; right: -1px; border-bottom-color: var(--core-blue); border-right-color: var(--core-blue); }
+        .kicker {
+            font-family: 'Chakra Petch', sans-serif;
+            color: var(--core-blue);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+        h1 {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+        h1 span { color: var(--core-orange); }
+        .sys-box {
+            background: var(--bg-deep);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--core-orange);
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        .sys-box-title {
+            font-family: 'Chakra Petch', sans-serif;
+            color: var(--core-orange);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .sys-box p { color: var(--text-muted); font-size: 0.84rem; line-height: 1.55; }
+        .diag-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .diag-card { background: var(--bg-deep); border: 1px solid var(--border); padding: 12px 14px; }
+        .diag-card.full { grid-column: 1 / -1; }
+        .diag-label {
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .diag-value { font-size: 0.88rem; word-break: break-all; }
+        .blue { color: var(--core-blue); }
+        .red { color: var(--alert-red); }
+        .terminal-footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        @media (max-width: 600px) {
+            .cmd-bar { padding: 10px 14px; }
+            .cmd-brand { font-size: 1.05rem; }
+            .status-cyber { font-size: 0.68rem; padding: 4px 8px; }
+            .hud-panel { padding: 22px 16px; }
+            h1 { font-size: 1.5rem; }
+            .terminal-footer { flex-direction: column; gap: 4px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header class="cmd-bar">
+        <div class="cmd-brand">
+            <img id="brand-logo" src="https://<dein-user>.github.io/<dein-repo>/logo.svg" alt="FH" onerror="this.style.display='none'">
+            <span id="brand-name">FurryHub_Core</span>
+        </div>
+        <div class="status-cyber">
+            <span class="status-dot"></span>
+            <span>OFFLINE // 503</span>
+        </div>
+    </header>
+
+    <main class="stage">
+        <section class="hud-panel">
+            <div class="kicker" id="kicker">Origin Unreachable // Active</div>
+            <h1 id="headline">Host <span>Offline</span></h1>
+
+            <div class="sys-box">
+                <div class="sys-box-title" id="box-title">[ EDGE_FALLBACK > 0x503 ]</div>
+                <p id="box-desc">Der Hauptserver ist aktuell nicht erreichbar. Bitte später erneut versuchen.</p>
+            </div>
+
+            <div class="diag-grid">
+                <div class="diag-card full">
+                    <span class="diag-label" id="lbl-node">TARGET_NODE</span>
+                    <span class="diag-value blue" id="target-node">offline</span>
+                </div>
+                <div class="diag-card">
+                    <span class="diag-label">HTTP_STATUS</span>
+                    <span class="diag-value red">503 Unavailable</span>
+                </div>
+                <div class="diag-card">
+                    <span class="diag-label">MODE</span>
+                    <span class="diag-value" id="mode-val">EDGE_FALLBACK</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="terminal-footer">
+        <div>&gt; SYS_TIME: <span class="blue" id="clock">00:00:00</span></div>
+        <div id="footer-state">STATUS // HOST_UNREACHABLE</div>
+    </footer>
+
+    <script>
+        const host = window.location.hostname || 'offline';
+        const isPrazaar = host.includes('prazaar.de');
+        const lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+
+        document.getElementById('target-node').textContent = host;
+        if (isPrazaar) {
+            document.getElementById('brand-name').textContent = 'Prazaar_Den';
+        }
+
+        const texts = {
+            de: {
+                kicker: isPrazaar ? 'Pfotenabdruck // Notfall-Fallback' : 'Routing-Sperre // Edge-Fallback',
+                headline: isPrazaar ? 'Fuchs <span>Offline</span>' : 'Host <span>Offline</span>',
+                title: isPrazaar ? '[ PRAZY_CORE > OFFLINE ]' : '[ EDGE_FALLBACK > 0x503 ]',
+                desc: isPrazaar
+                    ? 'Prazys Server ist gerade komplett vom Netz. Schau später noch mal vorbei!'
+                    : 'Der Hauptserver ist aktuell nicht erreichbar. Bitte versuche es später erneut.',
+                lblNode: isPrazaar ? 'REVIER_KNOTEN' : 'ZIEL_KNOTEN',
+                footer: isPrazaar ? 'STATUS // GEHEGE_OFFLINE' : 'STATUS // HOST_NICHT_ERREICHBAR'
+            },
+            en: {
+                kicker: isPrazaar ? 'Pawprint // Edge Fallback' : 'Routing Lock // Edge Fallback',
+                headline: isPrazaar ? 'Fox <span>Offline</span>' : 'Host <span>Offline</span>',
+                title: isPrazaar ? '[ PRAZY_CORE > OFFLINE ]' : '[ EDGE_FALLBACK > 0x503 ]',
+                desc: isPrazaar
+                    ? 'Prazy’s server is currently completely offline. Sniff around again later!'
+                    : 'The origin server is currently unreachable. Please try again later.',
+                lblNode: isPrazaar ? 'DEN_NODE' : 'TARGET_NODE',
+                footer: isPrazaar ? 'STATUS // DEN_OFFLINE' : 'STATUS // HOST_UNREACHABLE'
+            }
+        };
+
+        const t = texts[lang] || texts.en;
+        document.getElementById('kicker').textContent = t.kicker;
+        document.getElementById('headline').innerHTML = t.headline;
+        document.getElementById('box-title').textContent = t.title;
+        document.getElementById('box-desc').textContent = t.desc;
+        document.getElementById('lbl-node').textContent = t.lblNode;
+        document.getElementById('footer-state').textContent = t.footer;
+
+        function updateClock() {
+            const n = new Date();
+            document.getElementById('clock').textContent =
+                [n.getHours(), n.getMinutes(), n.getSeconds()].map(v => String(v).padStart(2, '0')).join(':');
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
